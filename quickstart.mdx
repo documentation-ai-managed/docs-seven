@@ -1,0 +1,136 @@
+---
+title: Quickstart Guide
+description: Get up and running with Seven by setting up your account and creating your first documentation space in minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: A Google account for quick sign-up
+
+<Callout kind="info">
+
+Seven requires JavaScript to be enabled. Most browsers have it on by default.
+
+</Callout>
+
+## Sign Up for an Account
+
+Follow these steps to create your Seven account.
+
+<Steps>
+  <Step title="Visit Seven Dashboard" icon="globe">
+    Open your browser and navigate to `https://dashboard.example.com`.
+  </Step>
+  <Step title="Choose Sign-Up Method" icon="user-plus">
+    Select your preferred method:
+    
+    <Tabs>
+      <Tab title="Email" icon="mail">
+        Enter your email address and create a password. Click **Sign Up**.
+      </Tab>
+      <Tab title="Google" icon="apple">
+        Click **Continue with Google** and authorize the connection.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify Email" icon="check-circle">
+    Check your inbox for a verification email from Seven. Click the link to activate your account.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+New accounts get 14 days of full access to all features. Upgrade anytime via your profile settings.
+
+</Callout>
+
+## Create Your First Documentation Space
+
+Once logged in, create a space to organize your docs.
+
+<Steps>
+  <Step title="Click New Space" icon="plus">
+    From the dashboard, click the **New Space** button in the top-right corner.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs` and select a brand color, such as `#3B82F6`. Add a description: "Central hub for project documentation."
+  </Step>
+  <Step title="Publish Space" icon="rocket">
+    Click **Create Space**. You'll land in your new space's editor.
+  </Step>
+</Steps>
+
+## Interface Tour
+
+Familiarize yourself with the Seven interface using this overview.
+
+<Columns cols={3}>
+  <Card title="Navigation Sidebar" icon="menu" href="#sidebar">
+    Access spaces, documents, and settings. Use search to find content quickly.
+  </Card>
+  <Card title="Editor Panel" icon="edit-3" href="#editor">
+    Write in MDX with live preview. Supports components like `<Callout>` and code blocks.
+  </Card>
+  <Card title="Preview Pane" icon="eye" href="#preview">
+    Real-time rendering of your docs. Toggle between desktop and mobile views.
+  </Card>
+</Columns>
+
+## Create Your First Document
+
+Add your initial page to the space.
+
+<Steps>
+  <Step title="Add New Document" icon="file-plus">
+    In your space, click **New Document**. Name it `introduction.mdx`.
+  </Step>
+  <Step title="Add Frontmatter and Content" icon="code">
+    Paste this starter template:
+    
+    <CodeGroup tabs="MDX">
+    ````mdx
+    ---
+    title: Introduction
+    description: Welcome to my docs.
+    ---
+    
+    ## Overview
+    
+    Get started with Seven.
+    
+    <Callout kind="success">
+      Your first doc is live!
+    </Callout>
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Publish" icon="upload">
+    Click **Publish**. Share the live URL with your team.
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore more features:
+
+<Columns cols={2}>
+  <Card title="Customize Themes" icon="palette" href="/configuration">
+    Learn advanced styling and layouts.
+  </Card>
+  <Card title="Collaborate" icon="users" href="/introduction">
+    Invite team members and manage permissions.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Sign-up email not received?** Check spam folder or resend from the login page.
+- **Editor not loading?** Clear browser cache and reload.
+
+</Expandable>
+
+You're now ready to build your documentation! For full details, check the [navigation sidebar](https://dashboard.example.com/spaces).

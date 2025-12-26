@@ -1,0 +1,145 @@
+---
+title: Integrations and Extensions
+description: Connect Seven with third-party tools to enhance your documentation workflow and automate processes.
+---
+
+## Overview
+
+Extend Seven's capabilities by integrating with popular third-party services. You can set up webhooks for real-time notifications, export documentation for backups, import content from other tools, and embed external widgets seamlessly. These integrations help automate workflows, sync data across platforms, and enrich your docs with dynamic content.
+
+<Callout kind="tip">
+  Start with webhooks for instant notifications on doc updates. Review your service's documentation for compatibility.
+</Callout>
+
+## Popular Integrations
+
+Discover ready-to-use connections that supercharge your documentation.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Send doc update notifications to your Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync documentation changes with repository events.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Configure webhooks to receive events like page updates or new versions. Seven sends HTTP POST requests to your endpoint with JSON payloads.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Settings > Integrations > Webhooks. Click "New Webhook".
+  </Step>
+  <Step title="Add Endpoint" icon="link">
+    Enter your webhook URL, such as `https://your-webhook-url.com/seven`.
+    Select events: `page.updated`, `doc.published`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload. Verify receipt, then save.
+  </Step>
+</Steps>
+
+Verify payloads match this structure:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  {
+    "event": "page.updated",
+    "data": {
+      "id": "doc-123",
+      "title": "API Reference",
+      "url": "https://docs.example.com/api"
+    },
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+  ```python
+  {
+    "event": "page.updated",
+    "data": {
+      "id": "doc-123",
+      "title": "API Reference",
+      "url": "https://docs.example.com/api"
+    },
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+</CodeGroup>
+
+For incoming webhooks from Seven:
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://your-webhook-url.com/seven \
+    -H "Content-Type: application/json" \
+    -d '{
+      "event": "page.updated",
+      "data": {"id": "doc-123"}
+    }'
+  ```
+  ```javascript
+  fetch('https://your-webhook-url.com/seven', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      event: 'page.updated',
+      data: { id: 'doc-123' }
+    })
+  });
+  ```
+</Request>
+
+## Export and Import Options
+
+Export your documentation for backups or migration. Import from Markdown files or APIs.
+
+<Tabs>
+  <Tab title="Export to JSON" icon="download">
+    Use the API endpoint `POST /v1/export/json` with your `{API_KEY}`.
+
+    ```bash
+    curl -X POST https://api.example.com/v1/export/json \
+      -H "Authorization: Bearer YOUR_API_KEY"
+    ```
+  </Tab>
+  <Tab title="Import Markdown" icon="upload">
+    Upload files via dashboard or API `POST /v1/import/md`.
+
+    <ParamField body="file" param-type="file" required="true">
+      Markdown file to import.
+    </ParamField>
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer `{YOUR_API_KEY}`.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+## Embedding External Content
+
+Embed tools like Figma prototypes or Google Forms directly in your docs.
+
+<Expandable title="Advanced Embedding Syntax" default-open="false">
+
+Use iframe embeds with responsive sizing:
+
+````html
+<iframe
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/file/ABC123"
+  width="100%"
+  height="600"
+  frameborder="0">
+</iframe>
+````
+
+Set `allowfullscreen` for interactive previews. Test embeds in preview mode to ensure compatibility.
+
+</Expandable>
+
+<Callout kind="info">
+  For production use, validate all external embeds against your security policies. Links to [configuration](/configuration) for custom domains.
+</Callout>

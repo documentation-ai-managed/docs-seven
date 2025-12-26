@@ -1,0 +1,154 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Seven, including new features and bug fixes.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases. You receive detailed changelogs for each version, highlighting new features, improvements, bug fixes, and any breaking changes.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time webhook support for instant notifications on events like user signups.
+- Introduced dashboard analytics with customizable charts for monitoring usage.
+
+## Improvements
+
+- Enhanced API response times by `>30%` through optimized caching.
+- Improved error handling with more descriptive messages for failed requests.
+
+## Bug Fixes
+
+- Fixed intermittent failures in batch processing endpoints.
+- Resolved issue where pagination tokens expired prematurely.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Support for multi-factor authentication (MFA) in the dashboard login flow.
+- New `/v1/metrics` endpoint to fetch performance data programmatically.
+
+## Bug Fixes
+
+- Corrected validation errors when submitting forms with empty optional fields.
+- Patched security vulnerability in token refresh logic (CWE-287).
+
+To upgrade, update your client SDK:
+
+<CodeGroup tabs="npm,yarn">
+````bash
+npm install seven@1.1.0
+````
+
+````bash
+yarn add seven@1.1.0
+````
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core API endpoints for sending messages and managing contacts.
+- Full dashboard with project organization and documentation tools.
+- Client SDKs for JavaScript and Python.
+
+## Breaking Changes
+
+- Updated authentication to use `Bearer {YOUR_TOKEN}` format exclusively.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade Seven to the latest version seamlessly.
+
+<Steps>
+  <Step title="Backup Configuration" icon="database">
+
+    Export your current settings:
+
+````bash
+seven config export > backup.json
+````
+
+  </Step>
+  <Step title="Install Latest Version" icon="download">
+
+    Use your package manager:
+
+    <CodeGroup tabs="npm,yarn,pip">
+````bash
+npm install seven@latest
+````
+
+````bash
+yarn add seven@latest
+````
+
+````bash
+pip install seven==1.2.0
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+
+    Apply database changes if applicable:
+
+````bash
+seven migrate up
+````
+
+  </Step>
+  <Step title="Test Integration" icon="check-circle">
+
+    Verify your endpoints work with the new version.
+
+  </Step>
+</Steps>
+
+<Callout kind="info">
+
+All updates maintain backward compatibility for v1.x versions. Review breaking changes in v1.0.0 if upgrading from beta. Test in staging before production deployment.
+
+</Callout>
+
+## Backward Compatibility Notes
+
+Seven prioritizes stability. Minor versions (v1.x) introduce new features without breaking existing integrations. Major versions may include breaking changes, always noted in the release.
+
+| Version | Breaking Changes | Migration Guide |
+|---------|------------------|-----------------|
+| v1.2.0  | None             | N/A             |
+| v1.1.0  | None             | [Steps above](#upgrade-guide) |
+| v1.0.0  | Auth format      | Update headers to `Authorization: Bearer {YOUR_TOKEN}` |
+
+## Upcoming Roadmap
+
+Explore what's next for Seven.
+
+<Columns cols={3}>
+  <Card title="Q4 2024" icon="zap" href="#">
+    AI-powered search in docs and real-time collaboration.
+  </Card>
+  <Card title="Q1 2025" icon="shield" href="#">
+    Enterprise SSO and advanced role-based access control.
+  </Card>
+  <Card title="Q2 2025" icon="trending-up" href="#">
+    Mobile app and offline editing support.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+
+Subscribe to our newsletter or watch the GitHub repo for roadmap updates. Provide feedback via the dashboard.
+
+</Callout>

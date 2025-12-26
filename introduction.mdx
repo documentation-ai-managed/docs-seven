@@ -1,0 +1,97 @@
+---
+title: Introduction to Seven
+description: Discover Seven, your default documentation space for organizing and managing project documentation with ease.
+---
+
+## Overview
+
+Seven provides a centralized hub for your project documentation. You create, organize, and collaborate on docs effortlessly. Use it to build knowledge bases, API references, and user guides that scale with your team.
+
+This platform supports rich formatting, custom themes, and integrations. Start with a blank space or import existing Markdown files. Seven handles versioning, search, and sharing out of the box.
+
+## Key Features
+
+Seven stands out with powerful tools designed for documentation workflows.
+
+<Columns cols={3}>
+  <Card title="Effortless Organization" icon="folder" href="#organization">
+    Structure your docs hierarchically. Create spaces, folders, and pages with drag-and-drop simplicity.
+  </Card>
+  <Card title="Rich Editing" icon="edit-3" href="#editing">
+    Write in Markdown or visual editor. Embed code, images, and components seamlessly.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Invite team members, set permissions, and track changes with real-time editing.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Custom Themes" icon="palette" href="#themes">
+    Apply your brand colors like `#3B82F6`. Preview changes live.
+  </Card>
+  <Card title="Search & Analytics" icon="search" href="#analytics">
+    Full-text search across docs. Track views and engagement.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit `https://dashboard.example.com` and sign up with your email.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Space" and name it for your project, like "My App Docs".
+  </Step>
+  <Step title="Add First Page" icon="file-plus">
+    Create an `introduction.mdx` file. Use the editor to add content.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Set visibility to public or private. Share the live URL.
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+Jump to essential sections.
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Install and configure in 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize your setup.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Follow these to maintain consistency.
+
+<Callout kind="info">
+  Primary color: `#3B82F6`  
+  Use for buttons, links, and accents. Pair with neutrals for readability.  
+  Example CSS: `color: #3B82F6;`
+</Callout>
+
+<Callout kind="tip">
+  Ready to dive deeper? Check the [Quickstart](/quickstart) for hands-on setup. Integrate via API at `https://api.example.com/docs` endpoint.
+</Callout>
+
+```javascript
+// Example: Fetch your docs list
+const response = await fetch('https://api.example.com/docs', {
+  headers: {
+    Authorization: `Bearer YOUR_API_KEY`
+  }
+});
+const docs = await response.json();
+console.log(docs);
+```
+
+Seven empowers you to manage documentation like code—versioned, collaborative, and scalable. Explore the sidebar for more guides.

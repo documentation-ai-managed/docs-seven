@@ -1,0 +1,126 @@
+---
+title: Core Features
+description: Explore the essential capabilities of Seven for effective project documentation management and organization.
+---
+
+## Overview
+
+Seven provides powerful tools to organize, collaborate on, search, and version your project documentation. You streamline workflows with intuitive interfaces and advanced features designed for teams.
+
+<Columns cols={3}>
+  <Card title="Organization" icon="folder" href="#organization">
+    Structure documents with folders and tags.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share and edit docs in real-time.
+  </Card>
+  <Card title="Search" icon="search" href="#search">
+    Find content instantly across projects.
+  </Card>
+</Columns>
+
+## Document Organization Tools
+
+Organize your documentation hierarchy using nested folders and customizable tags. Create a logical structure for your project docs.
+
+<Steps>
+  <Step title="Create Folders" icon="folder-plus">
+    Navigate to your workspace and select the new folder option.
+
+    ```bash
+    mkdir docs/guides
+    mkdir docs/api
+    ```
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Assign tags like `api`, `guide`, or `internal` to each document.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Drag and drop to rearrange your document tree.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like `v1.0-api-reference.mdx` for easy management.
+</Callout>
+
+## Collaboration and Sharing Options
+
+Invite team members and control access levels. Enable real-time editing for seamless teamwork.
+
+<Tabs>
+  <Tab title="Public Share" icon="globe">
+    Generate a shareable link for external viewers.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Share+Dialog"
+      alt="Share dialog screenshot"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Team Invite" icon="user-plus">
+    Add collaborators with roles: editor, viewer, admin.
+  </Tab>
+  <Tab title="Permissions" icon="shield">
+    Set granular controls per folder or document.
+  </Tab>
+</Tabs>
+
+## Search and Navigation Functionalities
+
+Leverage full-text search and smart navigation to locate documents quickly.
+
+Search queries support operators like `tag:api` or `from:team/docs`.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Client-side search example
+  const results = await seven.search({
+    query: "authentication",
+    filters: { tags: ["api"] }
+  });
+  console.log(results);
+  ```
+  ```python
+  # Python SDK search
+  from seven import Client
+  client = Client(api_key="YOUR_API_KEY")
+  results = client.search(query="authentication", tags=["api"])
+  print(results)
+  ```
+</CodeGroup>
+
+Navigation features include a dynamic sidebar, breadcrumbs, and keyboard shortcuts like `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for instant search.
+
+## Version Control Basics
+
+Track changes with built-in version history. View diffs, restore previous versions, and manage branches.
+
+```mermaid
+graph TD
+    A[Draft] --> B[Publish]
+    B --> C[Edit]
+    C --> D[Version 2]
+    D --> E[Compare Diff]
+    E --> F[Restore]
+```
+
+<Expandable title="Advanced Versioning" default-open="false">
+
+  Integrate with Git for deeper control.
+
+  ```bash
+  git init seven-docs
+  git add .
+  git commit -m "Initial docs"
+  git push origin main
+  ```
+
+</Expandable>
+
+<Callout kind="info">
+  All changes are automatically saved with timestamps. Access history via the document menu.
+</Callout>
+
+These features empower you to maintain professional, scalable documentation. Explore [quickstart](/quickstart) for hands-on setup.
